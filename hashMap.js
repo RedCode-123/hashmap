@@ -36,8 +36,9 @@ export class HashMap {
                 let node = localLinkedList.at(x);
                 if (node[0] === key) {
                     // Actualizamos el valor del nodo existente
-                    let newLocalLinkedList = localLinkedList.removeAt(x);
-                   this.#buckets[bucket] = newLocalLinkedList.insertAt(x,[key, value]);
+                   //  let newLocalLinkedList = localLinkedList.removeAt(x);
+                   // this.#buckets[bucket] = newLocalLinkedList.insertAt(x,[key, value]);
+                    this.#buckets[bucket] = localLinkedList.replaceAt(x, [key, value])
                 }
                 else {
                   // si hay colisión

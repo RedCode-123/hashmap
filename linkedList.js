@@ -155,7 +155,7 @@ export class LinkedList {
         }
     }
 
-    insertAt() {
+    insertAt() { // index, value1, value2, ...
         let index = arguments[0];
         // Crear una lista de los valores previos
         let newList = new LinkedList();
@@ -173,7 +173,7 @@ export class LinkedList {
         // console.log(newList.toString());
         return newList;
     }
-    // TODO removeAt()
+
     removeAt(index){
         if (index > this.size()) {
             throw new RangeError(`Index: ${index} must be less than ${this.size()}`);
@@ -192,6 +192,13 @@ export class LinkedList {
         }
         // console.log(newList.toString());
         return newList;
+    }
+
+    replaceAt() { // index, value1, value2, ...
+        let index = arguments[0];
+        let newListWithoutValue = this.removeAt(index);
+        return newListWithoutValue.insertAt(...arguments)
+
     }
 }
 
