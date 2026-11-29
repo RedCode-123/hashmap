@@ -6,21 +6,21 @@ class Node {
 }
 
 export class LinkedList {
-    #head;
+
     #tail;
     constructor() {
-        this.#head = null;
+        this._head = null;
         this.#tail = null;
     }
  //Aquí vamos a poner los métodos
     append(value) {
         let newObjNode = new Node({value});
-        if(!this.#head) {
-            this.#head = newObjNode;
-        } else if(this.#head && !this.#tail) {
+        if(!this._head) {
+            this._head = newObjNode;
+        } else if(this._head && !this.#tail) {
             this.#tail = newObjNode;
-            this.#head.nextNode = newObjNode;
-        } else if(this.#head && this.#tail) {
+            this._head.nextNode = newObjNode;
+        } else if(this._head && this.#tail) {
             this.#tail.nextNode = newObjNode;
             this.#tail = newObjNode;
         }
@@ -29,26 +29,26 @@ export class LinkedList {
 
     prepend(value) {
         let newObjNode = new Node({value});
-        if(!this.#head) {
-            this.#head = newObjNode;
-        } else if(this.#head && !this.#tail) {
-            this.#tail = this.#head;
+        if(!this._head) {
+            this._head = newObjNode;
+        } else if(this._head && !this.#tail) {
+            this.#tail = this._head;
             this.#tail.nextNode = null;
-            this.#head = newObjNode;
-            this.#head.nextNode = this.#tail;
+            this._head = newObjNode;
+            this._head.nextNode = this.#tail;
         }
-        else if(this.#head && this.#tail) {
-            newObjNode.nextNode = this.#head;
-            this.#head = newObjNode;
+        else if(this._head && this.#tail) {
+            newObjNode.nextNode = this._head;
+            this._head = newObjNode;
         }
         return this;
     }
 
     size() {
         let count = 1;
-        let currentValue = this.#head;
+        let currentValue = this._head;
         while(true) {
-            if(!this.#head) {
+            if(!this._head) {
                 return 0;
             } else if(currentValue.nextNode) {
                 count += 1
@@ -61,10 +61,10 @@ export class LinkedList {
     }
 
     head() {
-        if(!this.#head) {
+        if(!this._head) {
             return undefined;
         }
-        return this.#head;
+        return this._head;
     }
 
     tail() {
@@ -77,7 +77,7 @@ export class LinkedList {
     at(index) {
         if(typeof(index) === "number") {
             let count = 0;
-            let currentValue = this.#head;
+            let currentValue = this._head;
             if (index >= 0) {
                 while(count < this.size()) {
                     if(!currentValue) {
@@ -99,16 +99,16 @@ export class LinkedList {
 
     pop() {
         if(!this.head) return undefined;
-        let previousHeadValue = this.#head.value;
-        this.#head = this.#head.nextNode;
+        let previousHeadValue = this._head.value;
+        this._head = this._head.nextNode;
         return previousHeadValue;
     }
 
     contains(value) {
         if(typeof(value) === "string") {
-            let current = this.#head;
+            let current = this._head;
             while(true){
-                if(!this.#head) return undefined;
+                if(!this._head) return undefined;
                 if (current.value === value) {
                     return true;
                 } else if(current.nextNode === null) {
@@ -124,11 +124,11 @@ export class LinkedList {
     findIndex(value) {
         if(typeof(value) === "string") {
             let count = 0;
-            let current = this.#head;
+            let current = this._head;
             while(true){
                 if (current.value === value) {
                     return count;
-                } else if(!this.#head || current.nextNode === null) {
+                } else if(!this._head || current.nextNode === null) {
                     return -1;
                 }
                 current = current.nextNode;
@@ -140,8 +140,8 @@ export class LinkedList {
     }
     // TODO 10.- toString()
     toString() {
-        if(!this.#head) return "";
-        let current = this.#head;
+        if(!this._head) return "";
+        let current = this._head;
         let acc = "";
         while(true) {
             // console.log(acc);
@@ -171,7 +171,8 @@ export class LinkedList {
             newList.append(this.at(x))
         }
         // console.log(newList.toString());
-        return newList;
+        this._head = newList._head;
+        return this;
     }
 
     removeAt(index){
@@ -191,14 +192,15 @@ export class LinkedList {
             newList.append(this.at(x))
         }
         // console.log(newList.toString());
-        return newList;
+        this._head = newList._head;
+        return this;
     }
 
     replaceAt() { // index, value1, value2, ...
         let index = arguments[0];
-        let newListWithoutValue = this.removeAt(index);
-        return newListWithoutValue.insertAt(...arguments)
-
+        this.removeAt(index)
+        this.insertAt(...arguments)
+        return this;
     }
 }
 
