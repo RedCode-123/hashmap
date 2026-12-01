@@ -117,5 +117,13 @@ export class HashMap {
 
     }
 
+    length() {
+        let size = 0;
+        for (let x = 0; x < this.#buckets.length; x++) {
+            let localLinkedList = this.#getLinkedList(x);
+            size += localLinkedList ? localLinkedList.size(): 0;
+        }
+        return size;
+    }
 
 }
