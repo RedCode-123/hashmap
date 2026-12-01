@@ -104,6 +104,7 @@ export class HashMap {
     }
 
     remove(key) {
+        if(!key) return false;
         if(this.has(key)) {
             let bucket = this.#getBucket(key);
             let localLinkedList = this.#getLinkedList(bucket);
@@ -119,11 +120,19 @@ export class HashMap {
 
     length() {
         let size = 0;
-        for (let x = 0; x < this.#buckets.length; x++) {
+        let cap = this.#buckets.length;
+        for (let x = 0; x < cap; x++) {
             let localLinkedList = this.#getLinkedList(x);
             size += localLinkedList ? localLinkedList.size(): 0;
         }
         return size;
+    }
+
+    clear() {
+        // let cleanArr = new Array(this.#buckets.length);
+        // cleanArr.fill(null);
+        // this.#buckets = cleanArr;
+        this.#buckets.fill(null);
     }
 
 }

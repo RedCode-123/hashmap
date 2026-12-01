@@ -16,3 +16,16 @@ console.log(myHashMap.get("Otro"));
 console.log(myHashMap.get(".sdlsdmf"));
 
 console.log(myHashMap.length());
+console.log(myHashMap.remove("Eder"));
+
+myHashMap.clear();
+
+
+console.log(myHashMap.has("Rama"));
+console.log(myHashMap.has("Sita"));
+console.log(myHashMap.has("Otro"));
+
+// console.log(myHashMap.get("Rama"));
+// console.log(myHashMap.get("Sita"));
+// console.log(myHashMap.get("Otro"));
+// console.log(myHashMap.get(".sdlsdmf"));
