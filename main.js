@@ -11,7 +11,7 @@ console.log(myHashMap.set("Sita", "Eder"));
 console.log(myHashMap.set("Otro", 123));
 
 
-console.log(myHashMap.get("Rama"));
-console.log(myHashMap.get("Sita"));
-console.log(myHashMap.get("Otro"));
-console.log(myHashMap.get(".sdlsdmf"));
+console.log(myHashMap.has("Rama"));
+console.log(myHashMap.has("Sita"));
+console.log(myHashMap.has("Otro"));
+console.log(myHashMap.has(".sdlsdmf"));

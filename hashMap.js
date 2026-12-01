@@ -33,23 +33,9 @@ export class HashMap {
         return this.#buckets[bucket];
     }
 
-    // #findApply(linkedList, key, callback, callbackError) {
-    //     for (let x = 0; x < linkedList.size();x++) {
-    //         let node = linkedList.at(x);
-    //         if (node[0] === key) {
-    //             callback();
-    //         }
-    //         else {
-    //             callbackError();
-    //         }
-
-    //     }
-    // }
-
     set(key, value) {
         // TODO CHECAR CUANDO HACER CRECER EL ARRAY DE BUCKETS
         let bucket = this.#getBucket(key);
-        // console.log(bucket);
         if (this.#buckets[bucket]) {
            // Si el bucket está ocupado
           // Si el bucket contiene la misma llave la actualizamos
@@ -61,7 +47,6 @@ export class HashMap {
                 if (Array.isArray(node)) {
                     if (node[0] === key) {
                         // Actualizamos el valor del nodo existente
-                        // localLinkedList.replaceAt(x, [key, value])
                          this.#buckets[bucket].replaceAt(x, [key, value])
                     }  else {
                     // si hay colisión
@@ -83,22 +68,40 @@ export class HashMap {
     get(key) {
         let bucket = this.#getBucket(key);
         let localLinkedList = this.#getLinkedList(bucket);
-        // console.log(localLinkedList);
         if (!localLinkedList) return undefined;
 
         for (let x = 0; x < localLinkedList.size();x++) {
             let node = localLinkedList.at(x);
-            // console.log(localLinkedList)
-            // if (Array.isArray(node)) {
+            if (Array.isArray(node)) {
                 if (node[0] === key) {
                     // Devolvemos el valor
                     return node[1];
                 }
-            // }
+            }
         }
           // si no hay valor
           return undefined;
 
+    }
+
+    has(key) {
+        let bucket = this.#getBucket(key);
+        let localLinkedList = this.#getLinkedList(bucket);
+        if (!localLinkedList) return false;
+        // Buscamos la llave en el linkedList
+        for (let x = 0; x < localLinkedList.size();x++) {
+            let node = localLinkedList.at(x);
+            if (Array.isArray(node)) {
+                if (node[0] === key) {
+                    // Devolvemos el valor
+                    return true;
+                }
+            }
+        }
+
+
+        // Si no se encuentra la llave
+        return false;
     }
 
 }
