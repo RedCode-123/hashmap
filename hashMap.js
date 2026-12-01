@@ -99,9 +99,23 @@ export class HashMap {
             }
         }
 
-
         // Si no se encuentra la llave
         return false;
     }
+
+    remove(key) {
+        if(this.has(key)) {
+            let bucket = this.#getBucket(key);
+            let localLinkedList = this.#getLinkedList(bucket);
+            let value = this.get(key);
+            let index = localLinkedList.findIndex([key, value])
+            this.#buckets[bucket]  = localLinkedList.removeAt(index);
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
 
 }

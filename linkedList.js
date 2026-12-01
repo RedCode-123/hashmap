@@ -1,3 +1,10 @@
+
+function arraysEqual(arr1, arr2) {
+    return arr1.every(
+        (val, idx) => val === arr2[idx]
+    );
+}
+
 class Node {
     constructor({value = null, nextNode = null}) {
         this.value = value;
@@ -126,7 +133,7 @@ export class LinkedList {
             let count = 0;
             let current = this._head;
             while(true){
-                if (current.value === value) {
+                if (current.value === value ) {
                     return count;
                 } else if(!this._head || current.nextNode === null) {
                     return -1;
@@ -134,11 +141,23 @@ export class LinkedList {
                 current = current.nextNode;
                 count++
             }
-        } else {
-            throw new TypeError(`The value: "${value}" it's not a string`);
+        } else if(Array.isArray(value)) {
+            let count = 0;
+            let current = this._head;
+            while(true){
+                if (arraysEqual(current.value, value) ) {
+                    return count;
+                } else if(!this._head || current.nextNode === null) {
+                    return -1;
+                }
+                current = current.nextNode;
+                count++
+            }
         }
+        // } else {
+        //     throw new TypeError(`The value: "${value}" it's not a string`);
+        // }
     }
-    // TODO 10.- toString()
     toString() {
         if(!this._head) return "";
         let current = this._head;
