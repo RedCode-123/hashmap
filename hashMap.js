@@ -26,16 +26,21 @@ export class HashMap {
     }
 
     #getBucket(key) {
+        // Obtenemos el indice del bucket
         return this.#hash(key) % this.#capacity;
     }
 
     #getLinkedList(bucket) {
+        // Obtenemos el linkedlink del bucket
         return this.#buckets[bucket];
     }
 
     set(key, value) {
-        // TODO CHECAR CUANDO HACER CRECER EL ARRAY DE BUCKETS
         let bucket = this.#getBucket(key);
+        let maxCapacity = Math.floor(this.#capacity * this.#loadFactor);
+        if (this.length() === maxCapacity) {
+            this.#resizeBuckets(this.#capacity + 16);
+        }
         if (this.#buckets[bucket]) {
            // Si el bucket está ocupado
           // Si el bucket contiene la misma llave la actualizamos
@@ -62,7 +67,7 @@ export class HashMap {
             let linkedList = new LinkedList();
             this.#buckets[bucket] = linkedList.append([key, value]);
         }
-
+        // console.log(this.#buckets);
         return this.#buckets[bucket];
     }
     get(key) {
@@ -135,4 +140,76 @@ export class HashMap {
         this.#buckets.fill(null);
     }
 
+    #resizeBuckets(newCapacity) {
+        let newBuckets = new Array(newCapacity);
+        newBuckets.fill(null);
+        let cap = this.#buckets.length;
+        for (let x = 0; x < cap; x++) {
+            let localLinkedList = this.#getLinkedList(x);
+            newBuckets[x] = localLinkedList;
+        }
+        this.#capacity = newCapacity;
+        this.#buckets = newBuckets;
+        return this.#buckets;
+
+    }
+
+    keys() {
+        let arrayKeys = [];
+        let cap = this.#buckets.length;
+        for (let x = 0; x < cap; x++) {
+            let localLinkedList = this.#getLinkedList(x);
+            if (localLinkedList) {
+                for (let x = 0; x < localLinkedList.size();x++) {
+                    let node = localLinkedList.at(x);
+                    if (Array.isArray(node)) {
+                        arrayKeys.push(node[0]);
+
+                    }
+                }
+
+                }
+
+            }
+        return arrayKeys;
+        }
+    values() {
+        let arrayValues = [];
+        let cap = this.#buckets.length;
+        for (let x = 0; x < cap; x++) {
+            let localLinkedList = this.#getLinkedList(x);
+            if (localLinkedList) {
+                for (let x = 0; x < localLinkedList.size();x++) {
+                    let node = localLinkedList.at(x);
+                    if (Array.isArray(node)) {
+                        arrayValues.push(node[1]);
+
+                    }
+                }
+
+                }
+
+            }
+        return arrayValues;
+        }
+
+    entries() {
+        let array = [];
+        let cap = this.#buckets.length;
+        for (let x = 0; x < cap; x++) {
+            let localLinkedList = this.#getLinkedList(x);
+            if (localLinkedList) {
+                for (let x = 0; x < localLinkedList.size();x++) {
+                    let node = localLinkedList.at(x);
+                    if (Array.isArray(node)) {
+                        array.push(node);
+
+                    }
+                }
+
+                }
+
+            }
+        return array;
+        }
 }
